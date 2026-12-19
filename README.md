@@ -1,5 +1,7 @@
 # Payment webhook service
 
+[![Tests](https://github.com/mintaraga/payment-webhook-service/actions/workflows/tests.yml/badge.svg)](https://github.com/mintaraga/payment-webhook-service/actions/workflows/tests.yml)
+
 A focused Laravel 12 reference implementation for accepting authenticated payment notifications and recording each payment once. It uses a fictional webhook contract, original code, and synthetic fixtures. It does not integrate with any real financial provider or move money.
 
 ## Quick start

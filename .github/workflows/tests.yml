@@ -15,20 +15,17 @@ jobs:
       matrix:
         php: ['8.3', '8.4']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: mbstring, pdo_sqlite
           coverage: none
-      - run: composer validate --no-check-lock
+      - run: composer validate
       - run: composer install --no-interaction --prefer-dist
-      - uses: actions/upload-artifact@v4
-        if: matrix.php == '8.3'
-        with:
-          name: composer-lock
-          path: composer.lock
-          retention-days: 1
+      - run: composer audit --locked
       - run: find app bootstrap config database public routes tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: composer test
   postgres:
@@ -54,7 +51,9 @@ jobs:
       DB_USERNAME: postgres
       DB_PASSWORD: synthetic-ci-password
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
